@@ -1,5 +1,5 @@
-Commandes simples sur les VLAN
-Créer un vlan (Création du vlan 10 et du vlan 20)
+## Commandes simples sur les VLAN
+## Créer un vlan (Création du vlan 10 et du vlan 20)
 
 Switch>enable
 
