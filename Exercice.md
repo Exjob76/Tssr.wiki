@@ -73,9 +73,13 @@ Exercice 1 : Conception d’un réseau d’entreprise (20 points)
 •	Site de Paris (Siège social) :
 
 •	Routeur principal connecté à l’ISP.
+
 •	Firewall pour protéger l'accès réseau.
+
 •	Switchs pour les différents sous-réseaux (utilisateurs, serveurs).
+
 •	Serveurs : DHCP, DNS, Web, Mail.
+
 •	Utilisation de VLANs pour segmenter le réseau (VLAN 10 pour utilisateurs, VLAN 20 pour serveurs).
 
 •	Sites de Lyon et Marseille :
