@@ -101,70 +101,81 @@ Router (config-if)#exit
 
 # Annexe A : Commandes Cisco IOS pour implémenter le VTP (à faire sur les switchs)
 
-Configuration
+# Configuration
 
-0. Configuration du port du switch en mode TRUNK (à faire sur le switch 1 dans votre cas)
-Switch1(config)#interface fa0/1 (Commentaire : port où le câble d’interconnexion est
-entre les deux switchs ou entre un switch et un routeur)
+# 0. Configuration du port du switch en mode TRUNK (à faire sur le switch 1 dans votre cas)
+
+Switch1(config)#interface fa0/1    (Commentaire : port où le câble d’interconnexion est entre les deux switchs ou entre un switch et un routeur)
 
 Switch1(config-if)#switchport mode trunk        (commentaire : ça autorise tous les vlans)
 
 Switch1(config-if)#switchport trunk allowed vlan 20,30,99    (commentaire : ça autorise quelques vlans)
 
-1. Configuration domaine VTP qu’on appelle TEST : (à faire sur tous les switchs):
+# 1. Configuration domaine VTP qu’on appelle TEST : (à faire sur tous les switchs):
 
 Switch>enable
+
 Switch#configure terminal
+
 Switch(config)#vtp domain TEST
 
 Commentaire : Changing VTP domain name from NULL to TEST
 
-2. Configuration du mode Server (à faire sur le switch 1 dans votre cas):
+# 2. Configuration du mode Server (à faire sur le switch 1 dans votre cas):
 
 Switch1(config)#vtp mode server
+
 Commentaire : Device mode already VTP SERVER.
 
-2bis. Configuration du mode Client (à faire sur tous les autres switchs sauf le switch 1 dans votre cas) :
+# 2bis. Configuration du mode Client (à faire sur tous les autres switchs sauf le switch 1 dans votre cas) :
 
 Switch2(config)#vtp mode client
 
-3. activation de la version 2 de VTP (à faire sur tous les switchs):
+# 3. activation de la version 2 de VTP (à faire sur tous les switchs):
 
 Switch(config)#vtp version 2
 
-Vérification
+# Vérification
 
 Switch1#show vtp status
 
 Voir aussi sur tous les autres switchs excepté le switch 1 dans votre cas, si les vlans se sont propagés
+
 Switch2#show vlan
 
-Annexe B : Commandes Cisco IOS pour implémenter le routage
-inter-vlans (à faire sur un routeur)
+# Annexe B : Commandes Cisco IOS pour implémenter le routage inter-vlans (à faire sur un routeur)
 
 La liaison entre le switch et le routeur doit être « TRUNK ».
 Il faut créer autant de cartes réseaux virtuelles que de vlans à faire communiquer ensemble.
 
-1. Activation de la carte réseau qui accueillera les cartes réseaux virtuelles
+# 1. Activation de la carte réseau qui accueillera les cartes réseaux virtuelles
 
 Router>enable
+
 Router#configuration terminal
-Router(config)#interface fa0/0 (commentaire : fa0/0 est à adapter avec le nom de la carte réseau du routeur)
+
+Router(config)#interface fa0/0     (commentaire : fa0/0 est à adapter avec le nom de la carte réseau du routeur)
+
 Router(config-if)#no shutdown
+
 Router(config-if)#exit
 
 Commentaire : la carte réseau physique accueillant les cartes réseaux virtuelles ne doit posséder d’adresse IP.
 
-2. Créer l'interface fa0/0.X
-(Commentaire : interface virtuelle X de l'interface physique fa0/0 : ce port virtuel sur la passerelle des postes
-du VLAN X : X étant le numéro du vlan (VID))
+# 2. Créer l'interface fa0/0.X
+(Commentaire : interface virtuelle X de l'interface physique fa0/0 : ce port virtuel sur la passerelle des postes du VLAN X : X étant le numéro du vlan (VID))
 
 Router(config)#interface fa0/0.X
+
 Router(config-subif)#encapsulation dot1Q X
+
 Router(config-subif)#ip address @IP MaskEnDécimal
+
 Router(config-subif)#no shutdown
+
 Router(config-subif)#exit
 
-3. Test de la communication inter-vlan (routage entre les vlans)
-Il faut avoir une réponse au ping entre machines de VLAN différent (ex : Je pingue le PC1 du vlan20 vers le
-PC2 du vlan 40)
+
+# 3. Test de la communication inter-vlan (routage entre les vlans)
+
+Il faut avoir une réponse au ping entre machines de VLAN différent (ex : Je pingue le PC1 du vlan20 vers le PC2 du vlan 40)
