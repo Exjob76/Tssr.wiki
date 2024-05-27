@@ -61,3 +61,54 @@ Exercice 1 : Déploiement d’une infrastructure virtualisée (20 points) Concev
 
 •	N'oubliez pas de bien expliquer vos choix et de justifier vos réponses.
 
+# Correction
+Correction du premier examen d'entraînement TSSR
+Partie 1 : Conception et Administration des Réseaux (40 points)
+Exercice 1 : Conception d’un réseau d’entreprise (20 points)
+1.	Proposition d’architecture réseau pour chaque site (10 points)
+•	Site de Paris (Siège social) :
+•	Routeur principal connecté à l’ISP.
+•	Firewall pour protéger l'accès réseau.
+•	Switchs pour les différents sous-réseaux (utilisateurs, serveurs).
+•	Serveurs : DHCP, DNS, Web, Mail.
+•	Utilisation de VLANs pour segmenter le réseau (VLAN 10 pour utilisateurs, VLAN 20 pour serveurs).
+•	Sites de Lyon et Marseille :
+•	Routeur connecté à Paris via VPN pour créer un WAN sécurisé.
+•	Firewall pour chaque site.
+•	Switchs pour les différents sous-réseaux.
+•	VLANs pour segmenter les utilisateurs et serveurs.
+2.	Protocole de communication et sécurité des données (10 points)
+•	Utilisation de VPN (Virtual Private Network) pour interconnecter les sites via Internet en toute sécurité.
+•	Protocole IPSec pour chiffrer les données transitant entre les sites.
+•	Routage dynamique (ex: OSPF) pour assurer la redondance et l’optimisation des chemins réseau.
+•	Firewall sur chaque site pour filtrer le trafic entrant et sortant.
+Exercice 2 : Configuration d’un serveur DHCP et DNS (20 points)
+1.	Configuration du serveur DHCP (10 points)
+•	Installer le serveur DHCP : apt-get install isc-dhcp-server (sur Debian/Ubuntu).
+•	Configurer /etc/dhcp/dhcpd.conf :
+plaintext
+Copier le code
+subnet 192.168.1.0 netmask 255.255.255.0 { range 192.168.1.10 192.168.1.100; option routers 192.168.1.1; option domain-name-servers 192.168.1.2; option domain-name "entreprise.local"; } 
+•	Démarrer le service DHCP : systemctl start isc-dhcp-server.
+2.	Configuration du serveur DNS (10 points)
+•	Installer le serveur DNS : apt-get install bind9.
+•	Configurer /etc/bind/named.conf.local pour ajouter une zone :
+plaintext
+Copier le code
+zone "entreprise.local" { type master; file "/etc/bind/db.entreprise.local"; }; 
+•	Créer le fichier de zone /etc/bind/db.entreprise.local :
+plaintext
+Copier le code
+$TTL 604800 @ IN SOA ns1.entreprise.local. root.entreprise.local. ( 2 ; Serial 604800 ; Refresh 86400 ; Retry 2419200 ; Expire 604800 ) ; Negative Cache TTL ; @ IN NS ns1.entreprise.local. ns1 IN A 192.168.1.2 www IN A 192.168.1.3 mail IN A 192.168.1.4 
+•	Démarrer le service DNS : systemctl start bind9.
+Partie 2 : Administration Systèmes et Sécurité (40 points)
+Exercice 1 : Gestion des utilisateurs et des permissions (20 points)
+1.	Script bash pour créer des utilisateurs et groupes (10 points)
+bash
+Copier le code
+#!/bin/bash groupadd staff for user in user1 user2 user3 do useradd -m -G staff $user echo "$user:password" | chpasswd chmod 700 /home/$user done 
+2.	Assurer des permissions spécifiques avec ACL (10 points)
+•	Pour définir des permissions spécifiques avec ACL :
+bash
+Copier le code
+
