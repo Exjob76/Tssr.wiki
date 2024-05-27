@@ -7,3 +7,18 @@
 
 
 https://www.site24x7.com/fr/tools/ipv4-sous-reseau-calculatrice.html
+
+![image](https://github.com/Exjob76/Tssr/assets/146966831/1e6afe9c-c8bd-4101-a9aa-8e0879a8e53a)
+
+![image](https://github.com/Exjob76/Tssr/assets/146966831/7fbfaea1-32f6-470f-b1d5-5396495f484e)
+
+![image](https://github.com/Exjob76/Tssr/assets/146966831/ce35fc40-273f-4fae-8fba-8870a117a2ba)
+
+![image](https://github.com/Exjob76/Tssr/assets/146966831/b6695815-b826-4f6e-ae12-6a51f397a4a9)
+
+![image](https://github.com/Exjob76/Tssr/assets/146966831/9af471a8-a212-40d6-bc5b-289d63c610a7)
+
+
+
+
+ 
