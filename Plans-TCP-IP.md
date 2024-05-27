@@ -8,60 +8,101 @@ Switch#configure terminal
 Switch(config)#vlan 10
 
 Switch(config-vlan)#name Marketing
+
 Switch(config-vlan)#exit
+
 Switch>enable
+
 Switch#configure terminal
+
 Switch(config)#vlan 20
+
 Switch(config-vlan)#name Informatique
+
 Switch(config-vlan)#exit
+
+
 
 Associer un vlan à une interface (Associer le vlan 10 à une interface et le vlan 20 à une
 autre)
 
 Switch>enable
+
 Switch#configure terminal
+
 Switch(config)#interface gigabitEthernet 0/1
+
 Switch(config-if)#switchport mode access
+
 Switch(config-if)#switchport access vlan 10
+
 Switch(config-if)#exit
 
+
 Switch>enable
+
 Switch#configure terminal
+
 Switch(config)#interface gigabitEthernet 0/2
+
 Switch(config-if)#switchport mode access
+
 Switch(config-if)#switchport access vlan 20
+
 Switch(config-if)#exit
+
+
 
 Afficher la table des vlans et les ports associés aux vlans
 
 Switch>enable
+
 Switch#show vlan
+
 
 Créer un trunk (un câble pour faire passer plusieurs vlans, on associe le mode trunk à
 une interface)
 
 Switch>enable
+
 Switch#configure terminal
+
 Switch(config)#interface gigabitEthernet 0/24
+
 Switch(config-if)#switchport mode trunk
+
 Switch(config-if)#exit
+
+
 
 Routage inter-vlan = Communication entre les VLANS : Création de sous-interfaces
 virtuelles
 
 Router>enable
+
 Router #configure terminal
+
 Router (config)#interface gigabitEthernet 0/0.10
+
 Router (config-subif)#encapuslation dot1q 10
+
 Router (config-subif)#ip address 192.168.0.62 255.255.255.192
+
 Router (config-subif)#exit
 
+
 Router>enable
+
 Router #configure terminal
+
 Router (config)#interface gigabitEthernet 0/0.20
+
 Router (config-if)#encapuslation dot1q 20
+
 Router (config-if)#ip address 192.168.0.126 255.255.255.192
+
 Router (config-if)#exit
+
 
 Annexe A : Commandes Cisco IOS pour implémenter le VTP (à faire
 sur les switchs)
