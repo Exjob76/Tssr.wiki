@@ -123,4 +123,33 @@ Copier le code
 •	Pour définir des permissions spécifiques avec ACL :
 bash
 Copier le code
-
+setfacl -m u:user1:rwx /path/to/file setfacl -m u:user2:r-- /path/to/file setfacl -m u:user3:rw- /path/to/file 
+•	Utiliser getfacl /path/to/file pour vérifier les ACL configurées.
+Exercice 2 : Sécurisation d’un serveur web (20 points)
+1.	Installation et configuration de base d’Apache (10 points)
+•	Installer Apache : apt-get install apache2.
+•	Configurer /etc/apache2/sites-available/000-default.conf pour définir le DocumentRoot.
+•	Démarrer Apache : systemctl start apache2.
+2.	Mesures de sécurité contre XSS et SQL injection (10 points)
+•	XSS :
+•	Utiliser des en-têtes de sécurité comme Content-Security-Policy.
+•	Valider et échapper toutes les entrées utilisateur.
+•	SQL Injection :
+•	Utiliser des requêtes préparées pour interagir avec la base de données.
+•	Valider les entrées utilisateur pour s'assurer qu'elles contiennent les types de données attendus.
+Partie 3 : Virtualisation et Cloud Computing (20 points)
+Exercice 1 : Déploiement d’une infrastructure virtualisée (20 points)
+1.	Mise en place d’une solution de virtualisation (10 points)
+•	Installer VMware ESXi ou Microsoft Hyper-V sur le serveur hôte.
+•	Créer une VM à l’aide de l’interface de gestion :
+•	Assigner CPU, RAM, et stockage.
+•	Installer le système d’exploitation invité (ex: Linux ou Windows).
+2.	Comparaison virtualisation vs infrastructure physique (10 points)
+•	Avantages :
+•	Meilleure utilisation des ressources matérielles.
+•	Flexibilité et rapidité de déploiement.
+•	Réduction des coûts de matériel.
+•	Inconvénients :
+•	Complexité de gestion.
+•	Risque de performances réduites en cas de surcharge de l'hôte.
+•	Nécessité de compétences spécialisées.
