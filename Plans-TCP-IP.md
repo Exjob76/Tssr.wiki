@@ -2,8 +2,11 @@ Commandes simples sur les VLAN
 Créer un vlan (Création du vlan 10 et du vlan 20)
 
 Switch>enable
+
 Switch#configure terminal
+
 Switch(config)#vlan 10
+
 Switch(config-vlan)#name Marketing
 Switch(config-vlan)#exit
 Switch>enable
