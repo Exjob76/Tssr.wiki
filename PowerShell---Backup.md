@@ -16,11 +16,11 @@ source /chemin/vers/le/script/nom_du_script.sh ou source nom_du_script.sh
 
 ![image](https://github.com/Exjob76/Tssr/assets/146966831/3f39e926-eb25-4d13-89bb-b5234a7a7beb)
 
-#Script de sauvegarde - fichier backup2.sh
+# Script de sauvegarde - fichier backup2.sh
 
 ![image](https://github.com/Exjob76/Tssr/assets/146966831/64d18059-0b53-4d71-aa7d-c9111d6ee7fc)
 
-#Planifier l’exécution du script
+# Planifier l’exécution du script
 
 On exécute ce script tous les soirs à 22 heures.
 
@@ -42,7 +42,7 @@ Exemple : j’ai créé une crontab pour root alors ce sera visible avec la comm
 
 cat /var/spool/cron/crontabs/root
 
-#Execution des taches
+# Execution des taches
 
 bash backup1.sh
 
