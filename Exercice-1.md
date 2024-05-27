@@ -61,6 +61,8 @@ Exercice 1 : Déploiement d’une infrastructure virtualisée (20 points) Concev
 
 •	N'oubliez pas de bien expliquer vos choix et de justifier vos réponses.
 
+***
+
 # Correction
 
 Correction du premier examen d'entraînement TSSR
