@@ -1,5 +1,5 @@
-## Commandes simples sur les VLAN
-## Créer un vlan (Création du vlan 10 et du vlan 20)
+# Commandes simples sur les VLAN
+# Créer un vlan (Création du vlan 10 et du vlan 20)
 
 Switch>enable
 
@@ -23,8 +23,7 @@ Switch(config-vlan)#exit
 
 
 
-# Associer un vlan à une interface (Associer le vlan 10 à une interface et le vlan 20 à une
-# autre)
+# Associer un vlan à une interface (Associer le vlan 10 à une interface et le vlan 20 à une autre)
 
 Switch>enable
 
@@ -53,15 +52,14 @@ Switch(config-if)#exit
 
 
 
-Afficher la table des vlans et les ports associés aux vlans
+# Afficher la table des vlans et les ports associés aux vlans
 
 Switch>enable
 
 Switch#show vlan
 
 
-Créer un trunk (un câble pour faire passer plusieurs vlans, on associe le mode trunk à
-une interface)
+# Créer un trunk (un câble pour faire passer plusieurs vlans, on associe le mode trunk à une interface)
 
 Switch>enable
 
@@ -73,10 +71,7 @@ Switch(config-if)#switchport mode trunk
 
 Switch(config-if)#exit
 
-
-
-Routage inter-vlan = Communication entre les VLANS : Création de sous-interfaces
-virtuelles
+# Routage inter-vlan = Communication entre les VLANS : Création de sous-interfaces virtuelles
 
 Router>enable
 
@@ -104,18 +99,17 @@ Router (config-if)#ip address 192.168.0.126 255.255.255.192
 Router (config-if)#exit
 
 
-Annexe A : Commandes Cisco IOS pour implémenter le VTP (à faire
-sur les switchs)
+# Annexe A : Commandes Cisco IOS pour implémenter le VTP (à faire sur les switchs)
 
 Configuration
+
 0. Configuration du port du switch en mode TRUNK (à faire sur le switch 1 dans votre cas)
 Switch1(config)#interface fa0/1 (Commentaire : port où le câble d’interconnexion est
 entre les deux switchs ou entre un switch et un routeur)
 
-Switch1(config-if)#switchport mode trunk (commentaire : ça autorise tous les vlans)
+Switch1(config-if)#switchport mode trunk        (commentaire : ça autorise tous les vlans)
 
-Switch1(config-if)#switchport trunk allowed vlan 20,30,99 (commentaire : ça autorise
-quelques vlans)
+Switch1(config-if)#switchport trunk allowed vlan 20,30,99    (commentaire : ça autorise quelques vlans)
 
 1. Configuration domaine VTP qu’on appelle TEST : (à faire sur tous les switchs):
 
