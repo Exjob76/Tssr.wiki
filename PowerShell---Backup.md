@@ -42,5 +42,12 @@ Exemple : j’ai créé une crontab pour root alors ce sera visible avec la comm
 
 cat /var/spool/cron/crontabs/root
 
+#Execution des taches
+
+bash backup1.sh
+
+
+
+
 
 
