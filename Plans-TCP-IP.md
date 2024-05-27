@@ -23,8 +23,8 @@ Switch(config-vlan)#exit
 
 
 
-Associer un vlan à une interface (Associer le vlan 10 à une interface et le vlan 20 à une
-autre)
+# Associer un vlan à une interface (Associer le vlan 10 à une interface et le vlan 20 à une
+# autre)
 
 Switch>enable
 
