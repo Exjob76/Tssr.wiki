@@ -62,21 +62,29 @@ Exercice 1 : Déploiement d’une infrastructure virtualisée (20 points) Concev
 •	N'oubliez pas de bien expliquer vos choix et de justifier vos réponses.
 
 # Correction
+
 Correction du premier examen d'entraînement TSSR
+
 Partie 1 : Conception et Administration des Réseaux (40 points)
 Exercice 1 : Conception d’un réseau d’entreprise (20 points)
+
 1.	Proposition d’architecture réseau pour chaque site (10 points)
+
 •	Site de Paris (Siège social) :
+
 •	Routeur principal connecté à l’ISP.
 •	Firewall pour protéger l'accès réseau.
 •	Switchs pour les différents sous-réseaux (utilisateurs, serveurs).
 •	Serveurs : DHCP, DNS, Web, Mail.
 •	Utilisation de VLANs pour segmenter le réseau (VLAN 10 pour utilisateurs, VLAN 20 pour serveurs).
+
 •	Sites de Lyon et Marseille :
+
 •	Routeur connecté à Paris via VPN pour créer un WAN sécurisé.
 •	Firewall pour chaque site.
 •	Switchs pour les différents sous-réseaux.
 •	VLANs pour segmenter les utilisateurs et serveurs.
+
 2.	Protocole de communication et sécurité des données (10 points)
 •	Utilisation de VPN (Virtual Private Network) pour interconnecter les sites via Internet en toute sécurité.
 •	Protocole IPSec pour chiffrer les données transitant entre les sites.
