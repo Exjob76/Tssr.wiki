@@ -103,6 +103,58 @@ Ip Route 192.168.11.0  255.255.255.0  209.165.200.225
 
 Do Wr
 
+## 10-Verifier les Routes sur R1 et R2
+
+Enable
+
+Sh Ip Route
+
+Si on a besoin de rajouter des postes sur nos Vlan on planifie le plan, renseigner Ip’s Postes.
+
+Créer le cablage, ouvrir les droits sur les switchs
+
+Enable
+
+Conf T
+
+Int Range Fao / 3-4
+                                       
+SwitchPort Mode Acess
+
+Switchport Acess Vlan 10
+
+Do Wr
+
+No Shut
+
+Exit
+
+### La commande « Range » permet de prendre en charge plusieurs Interfaces
+
+Rajout d’un routeur Supplementaire + un Switch Niveau B. Renseigner le R2 avec Ip du R3 sur G0/2 +Ip Route
+	Enable
+	Conf T
+	Int G0/2
+	Ip Adress  « 209.165.200.2  255.255.255.252 »
+	Do Wr
+	End
+	Conf T
+	Ip Route « 172.16.0.0  255.255.0.0  209.165.200.1 »
+	Do Wr
+Faire pareil pour R1
+Coter Switch
+	Enable
+	Conf T
+	No Switch Port
+	Ip Adress 172.16.3.2  255.255…
+No Shut
+Ip Route 0.0.0.0   0.0.0.0   172.16.3.1
+Ip Routing
+Do Wr
+
+	 Sans la commande « no SwitchPort » impossible de mettre les «  Ip Adress  »sur un Switch Niveau 3
+
+
 ![image](https://github.com/Exjob76/Tssr/assets/146966831/c5861202-4b3c-4302-b296-adab665dff41)
 
 ![image](https://github.com/Exjob76/Tssr/assets/146966831/71d3974b-8773-4df4-8d65-f39eb36a6174)
