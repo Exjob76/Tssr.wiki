@@ -2,11 +2,11 @@
 
 ## 1-Positioner le plan (ordi’s, switch’s, porteurs)
 
-2-Positionerles Ip’s, Lan, Wan sur le plan (Identification)
+## 2-Positionerles Ip’s, Lan, Wan sur le plan (Identification)
 
-3-Renseigner les Ip’s
+## 3-Renseigner les Ip’s
 
-4-Renomer les postes
+## 4-Renomer les postes
 
 Enable
 
@@ -16,7 +16,7 @@ Hostname R1
 
 Do Wr
 
-5-Créer les Vlan’s sur switch
+## 5-Créer les Vlan’s sur switch
 
 Vlan 10
 
@@ -29,7 +29,7 @@ Name Vlan11
 Exit 
 Sh Vlan Brief
 
-6-Configurer les Interfaces sur le Switch, répéter les Config sur l’ensemble des Interfaces 
+## 6-Configurer les Interfaces sur le Switch, répéter les Config sur l’ensemble des Interfaces 
 
 Int Fao/1
 
@@ -55,7 +55,7 @@ Sh Vlan Brief
 
 Sh Int Trunk
 
-7-Configurer routeur, répéter la config pour le nombre de Ip’s
+## 7-Configurer routeur, répéter la config pour le nombre de Ip’s
 
 Enable
 
@@ -77,7 +77,7 @@ End
 
 Sh Run
 
-8-Configurer Ip Interface Routeur G0/0.1  répéter sur les restant G0/0
+## 8-Configurer Ip Interface Routeur G0/0.1  répéter sur les restant G0/0
 
 Enable
 
@@ -91,7 +91,7 @@ No Shut
 
 Do Wr
 
-9-Configurer les routes inter Vlan sur les routeurs répéter le nombre de Routeurs
+## 9-Configurer les routes inter Vlan sur les routeurs répéter le nombre de Routeurs
 
 Enable
 
