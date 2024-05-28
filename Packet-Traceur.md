@@ -1,13 +1,21 @@
 # Cisco Packet Tracer
 
 1-Positioner le plan (ordi’s, switch’s, porteurs)
+
 2-Positionerles Ip’s, Lan, Wan sur le plan (Identification)
+
 3-Renseigner les Ip’s
+
 4-Renomer les postes
-   	 Enable
-   	 Conf T
-	Hostname « R1 »
-	Do Wr
+
+Enable
+
+Conf T
+
+Hostname R1
+
+Do Wr
+
 5-Créer les Vlan’s sur switch
 	Vlan « 10 »
 	Name Vlan10
