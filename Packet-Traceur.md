@@ -17,50 +17,91 @@ Hostname R1
 Do Wr
 
 5-Créer les Vlan’s sur switch
-	Vlan « 10 »
-	Name Vlan10
-	Vlan « 11 »
-	Name Vlan11
-	Exit 
-	Sh Vlan Brief
+
+Vlan 10
+
+Name Vlan 10
+
+Vlan 11
+
+Name Vlan11
+
+Exit 
+Sh Vlan Brief
+
 6-Configurer les Interfaces sur le Switch, répéter les Config sur l’ensemble des Interfaces 
-	Int Fao/1
-	SwitchPort Mode Acess
-	SwitchPort Acess  «V10 »
-	Do Wr
-	Exit
-	Sh Vlan Brief 
-	Int Go/1
-	Switch/Port Mode Trunk
-	Do Wr
-	Exit
-	Sh Vlan Brief 	
-	Sh Int Trunk
+
+Int Fao/1
+
+SwitchPort Mode Acess
+
+SwitchPort Acess  Vlan 10
+
+Do Wr
+
+Exit
+
+Sh Vlan Brief 
+
+Int Go/1
+
+Switchport Mode Trunk
+
+Do Wr
+
+Exit
+
+Sh Vlan Brief 	
+
+Sh Int Trunk
 
 7-Configurer routeur, répéter la config pour le nombre de Ip’s
-	Enable
-	Conf T 
-	Int G0/0 « 10 »
-	Encapsulation Dot1Q « 10 »
-	Ip Adress « 112.168.10.1  255.255.255.0
-	Do Wr
-	No Shut
-	Exit
-	End
-	Sh Run
-8-Configurer Ip Interface Routeur G0 / 0.1  répéter sur les restant G0 / 0
-	Enable
-	Conf T
-	Int G0 / « 0 »
-	Ip Adress « 209.165.200.225  255.255.255.252
-	No Shut
-	Do Wr
+
+Enable
+
+Conf T 
+
+Int G0/0 10
+
+Encapsulation Dot1Q 10
+
+Ip Adress 112.168.10.1  255.255.255.0
+
+Do Wr
+
+No Shut
+
+Exit
+
+End
+
+Sh Run
+
+8-Configurer Ip Interface Routeur G0/0.1  répéter sur les restant G0/0
+
+Enable
+
+Conf T
+
+Int G0/0
+	
+Ip Adress 209.165.200.225  255.255.255.252
+
+No Shut
+
+Do Wr
+
 9-Configurer les routes inter Vlan sur les routeurs répéter le nombre de Routeurs
-	Enable
-	Conf T
-	Ip « 192.168.10.0  255.255.255.0  209.165.200.225 »
-	Ip Route « 192.168.11.0  255.255.255.0  209.165.200.225 »
-	Do Wr
+
+Enable
+
+Conf T
+
+Ip Route 192.168.10.0  255.255.255.0  209.165.200.225 
+
+Ip Route 192.168.11.0  255.255.255.0  209.165.200.225 
+
+Do Wr
 
 ![image](https://github.com/Exjob76/Tssr/assets/146966831/c5861202-4b3c-4302-b296-adab665dff41)
 
