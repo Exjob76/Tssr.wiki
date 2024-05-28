@@ -1,6 +1,6 @@
 # Cisco Packet Tracer
 
-1-Positioner le plan (ordi’s, switch’s, porteurs)
+## 1-Positioner le plan (ordi’s, switch’s, porteurs)
 
 2-Positionerles Ip’s, Lan, Wan sur le plan (Identification)
 
