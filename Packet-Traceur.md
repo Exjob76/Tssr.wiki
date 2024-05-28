@@ -61,7 +61,7 @@ Enable
 
 Conf T 
 
-Int G0/0.10
+Int G0/0.10 (etc...)
 
 Encapsulation Dot1Q 10
 
@@ -77,7 +77,7 @@ End
 
 Sh Run
 
-## 8-Configurer Ip Interface Routeur G0/0.1  répéter sur les restant G0/0
+## 8-Configurer Ip Interface Routeur G0/0.10  répéter sur les restant G0/0.11
 
 Enable
 
