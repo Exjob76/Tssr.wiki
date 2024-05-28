@@ -61,7 +61,7 @@ Enable
 
 Conf T 
 
-Int G0/0 10
+Int G0/0.10
 
 Encapsulation Dot1Q 10
 
